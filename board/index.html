@@ -26,6 +26,9 @@
   function fail(t) { msg.innerHTML = 'The board didn’t load: ' + String(t).replace(/[<>&]/g, '') + '<br><br><a href="" onclick="location.reload();return false">Try again</a>'; }
   var q = new URLSearchParams(location.hash.slice(1)), k = q.get('k') || '';
   try { if (k) localStorage.setItem('hctBoardKey', k); else k = localStorage.getItem('hctBoardKey') || ''; } catch (e) {}
+  if (q.get('k')) {   // keep the key out of the address bar, history and bookmarks (it's saved on this computer now)
+    q.delete('k'); try { history.replaceState(null, '', location.pathname + (q.toString() ? '#' + q.toString() : '')); } catch (e) {}
+  }
   if (!k) {   // first visit on this computer: paste the usual board link once; its key is remembered here
     msg.innerHTML = 'First time on this computer: paste the dispatch board link you normally use, then press Open.<br><br>' +
       '<input id="lnk" style="width:100%;padding:10px;font-size:15px;border-radius:8px;border:0" placeholder="https://script.google.com/macros/s/…/exec?view=board&k=…">' +
