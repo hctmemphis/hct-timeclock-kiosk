@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HCT Dispatch Board</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #1f3b2c; color: #e8f0ea; }
+  .box { max-width: 520px; margin: 18vh auto 0; padding: 24px; text-align: center; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { color: #b9cdbf; line-height: 1.5; }
+  a { color: #cfe3c8; }
+</style>
+</head>
+<body>
+<div class="box"><h1>HCT Dispatch Board</h1><p id="msg">Loading…</p></div>
+<script>
+/* HCT office pages, opened from outside Google so a browser's Google sign-ins can't block them.
+   The page itself comes from HCT's Apps Script ("QR Code", apiPageHtml) with no cookies.
+   Link format: https://hctmemphis.github.io/hct-timeclock-kiosk/board/#k=<board key>   (optional &view=schedule|profit|rpccheck)
+   The #part is never sent to GitHub. The key is remembered on this computer after the first visit. */
+(function () {
+  var EXEC = 'https://script.google.com/macros/s/AKfycbxqESEvjk1AwU4SkkFA3yZm3lOOmfP0CbL3f3H1cnCS-j3eGG9inFcMZSFVKigBTrg_3w/exec';
+  var msg = document.getElementById('msg');
+  function fail(t) { msg.innerHTML = 'The board didn’t load: ' + String(t).replace(/[<>&]/g, '') + '<br><br><a href="" onclick="location.reload();return false">Try again</a>'; }
+  var q = new URLSearchParams(location.hash.slice(1)), k = q.get('k') || '';
+  try { if (k) localStorage.setItem('hctBoardKey', k); else k = localStorage.getItem('hctBoardKey') || ''; } catch (e) {}
+  if (!k) {   // first visit on this computer: paste the usual board link once; its key is remembered here
+    msg.innerHTML = 'First time on this computer: paste the dispatch board link you normally use, then press Open.<br><br>' +
+      '<input id="lnk" style="width:100%;padding:10px;font-size:15px;border-radius:8px;border:0" placeholder="https://script.google.com/macros/s/…/exec?view=board&k=…">' +
+      '<br><br><button id="go" style="padding:10px 22px;font-size:15px;border-radius:8px;border:0;background:#3aa655;color:#fff;font-weight:700">Open</button><div id="bad" style="color:#ffb4a8;margin-top:10px"></div>';
+    document.getElementById('go').onclick = function () {
+      var m = /[?&#]k=([A-Za-z0-9_-]+)/.exec(document.getElementById('lnk').value || '');
+      if (!m) { document.getElementById('bad').textContent = 'That link has no board key in it (the part after k=). Copy the whole board link.'; return; }
+      try { localStorage.setItem('hctBoardKey', m[1]); } catch (e) {}
+      location.reload();
+    };
+    return;
+  }
+  var view = q.get('view') || 'board', p = {};
+  q.forEach(function (v, n) { p[n] = v; }); p.view = view; delete p.k;
+  window.addEventListener('hashchange', function () { location.reload(); });
+  var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  fetch(EXEC, { method: 'POST', credentials: 'omit', cache: 'no-store', body: JSON.stringify({ rpc: 'apiPageHtml', args: [k, view, p], und: [], id: id }) })
+    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function (o) {
+      if (!o || o.s !== 'ok' || !o.r || !o.r.html) {
+        if (o && /bad key/.test(o.e || '')) { try { localStorage.removeItem('hctBoardKey'); } catch (e) {} return fail('this link’s key is out of date. Ask Philip for the current board link.'); }
+        return fail((o && o.e) || 'no reply from the script');
+      }
+      document.open(); document.write(o.r.html); document.close();
+    })
+    .catch(function (e) { fail(e && e.message || e); });
+})();
+</script>
+</body>
+</html>
