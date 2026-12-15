@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1f3b2c">
+<title>Get HCT Crew</title>
+<style>
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; background: #f3f6f4; color: #1b2420; }
+  header { background: #1f3b2c; color: #fff; padding: 18px 16px; text-align: center; }
+  header h1 { margin: 0; font-size: 21px; }
+  main { max-width: 480px; margin: 0 auto; padding: 16px; }
+  .card { background: #fff; border: 1px solid #dde5e0; border-radius: 12px; padding: 16px; margin: 0 0 14px; }
+  h2 { margin: 0 0 8px; font-size: 18px; }
+  ol { margin: 8px 0 0; padding-left: 22px; line-height: 1.55; }
+  .btn { display: block; text-align: center; background: #2d5a40; color: #fff; text-decoration: none; font-weight: 600; font-size: 17px; border-radius: 10px; padding: 13px; margin-top: 12px; }
+  .mut { color: #5f6f66; font-size: 14px; text-align: center; }
+  a { color: #2d5a40; }
+</style>
+</head>
+<body>
+<header><h1>HCT Crew — for HCT employees</h1></header>
+<main>
+  <p id="go" class="mut">Opening…</p>
+  <div class="card" id="ios"><h2>iPhone</h2>
+    Get the <b>HCT Crew Mobile</b> app from the App Store (free).
+    <a class="btn" href="https://apps.apple.com/us/app/hct-crew-mobile/id6835564147">Open the App Store</a></div>
+  <div class="card" id="and"><h2>Android phone</h2>
+    <ol>
+      <li>Tap <b>Open HCT Crew</b> below (use <b>Chrome</b>).</li>
+      <li>Tap <b>⋮</b> (top right) → <b>Add to Home screen</b> → <b>Install</b> (or <b>Add</b>).</li>
+      <li>Open <b>HCT Crew</b> from your home screen and sign in with your name and timeclock PIN.</li>
+    </ol>
+    <a class="btn" href="../crew/">Open HCT Crew</a></div>
+  <p class="mut">Forgot your PIN or can't sign in? Call dispatch: <a href="tel:9018206705">901-820-6705</a></p>
+</main>
+<script>
+/* One QR for every phone: iPhones go straight to the App Store; Android phones see the install steps. */
+(function () {
+  var ua = navigator.userAgent || '', iOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua), go = document.getElementById('go');
+  if (iOS) { document.getElementById('and').style.display = 'none'; go.textContent = 'Opening the App Store…'; location.replace('https://apps.apple.com/us/app/hct-crew-mobile/id6835564147'); }
+  else if (android) { document.getElementById('ios').style.display = 'none'; go.style.display = 'none'; }
+  else go.textContent = 'Open this page on your phone.';
+})();
+</script>
+</body>
+</html>
