@@ -69,7 +69,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify({ t: S.t, me: S
 function toast(t) { var x = $('toast'); x.textContent = t; x.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(function () { x.style.display = 'none'; }, 2600); }
 
 function api(a, body) {
-  body = body || {}; body.a = a; if (a !== 'signin') body.t = S.t;
+  body = body || {}; body.a = a; body.src = 'web'; if (a !== 'signin') body.t = S.t;   // src: lets the office see Android sign-ins
   return fetch(EXEC, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' })
     .then(function (r) { return r.text(); })
     .then(function (txt) {
