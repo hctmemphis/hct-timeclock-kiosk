@@ -96,7 +96,7 @@
       }
       simple.parentNode.insertBefore(bar, simple); simple.parentNode.insertBefore(box, simple);
       var m = ''; try { m = localStorage.getItem(KEY) || ''; } catch (e) {}
-      show(m || 'traccar');
+      show(m || 'simple');   // Philip 12/28: no setup on office computers, so Traccar only shows where someone picked it
     } catch (e) { var s = document.getElementById('map'); if (s) s.style.display = 'block'; }
   }
   var view = q.get('view') || 'board', p = {};
